@@ -5,7 +5,7 @@ Protokol RDP (Remote Desktop Protocol), vyvinutý společností Microsoft, je st
 
 Vzhledem ke své flexibilitě, nativní podpoře v operačních systémech Windows a masivnímu rozšíření v podnikovém sektoru je však RDP dlouhodobě jedním z nejatraktivnějších cílů pro útočníky. Přímé vystavení portu TCP/UDP 3389 do veřejného internetu představuje obrovské bezpečnostní riziko. Útočníci jej pravidelně zneužívají k počátečnímu průniku do sítí organizací (Initial Access), odkud následně šíří ransomware, provádějí exfiltraci dat nebo eskalují oprávnění.
 
-Cílem tohoto projektu je provést hloubkovou analýzu fungování protokolu RDP, popsat jeho kritické zranitelnosti, prakticky demonstrovat vybrané útoky v izlovaném laboratorním prostředí, analyzovat síťový provoz a provést komparaci s alternativními protokoly vzdáleného přístupu.
+Cílem tohoto projektu je provést hloubkovou analýzu fungování protokolu RDP, popsat jeho kritické zranitelnosti a prakticky demonstrovat vybrané útoky v izolovaném laboratorním prostředí.
 
 ## 2. Současný stav
 Zatímco starší implementace RDP (zejména ve Windows XP / Server 2003) byly notoricky zranitelné a umožňovaly neautentizovaná spojení či slabé šifrování, moderní bezpečnostní standardy situaci výrazně posunuly.
