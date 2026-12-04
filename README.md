@@ -1,11 +1,13 @@
 # Pokročilá analýza protokolu RDP
 
 ## 1. Úvod
-Protokol RDP (Remote Desktop Protocol), vyvinutý společností Microsoft, je standardním nástrojem pro vzdálenou správu a přístup k pracovním plochám v systémech Windows. Umožňuje uživatelům připojit se k vzdálenému počítači nebo serveru přes síť a pracovat s ním tak, jako by seděli přímo před ním, včetně podpory grafického rozhraní, zvuku, tiskáren a sdílení schránky.
+SIP – WebRTC gateway: Kombinace prohlížeč (Chrome/Firefox) × kodek (Opus/G.711) k ověření end-to-end
 
-Vzhledem ke své flexibilitě, nativní podpoře v operačních systémech Windows a masivnímu rozšíření v podnikovém sektoru je však RDP dlouhodobě jedním z nejatraktivnějších cílů pro útočníky. Přímé vystavení portu TCP/UDP 3389 do veřejného internetu představuje obrovské bezpečnostní riziko. Útočníci jej pravidelně zneužívají k počátečnímu průniku do sítí organizací (Initial Access), odkud následně šíří ransomware, provádějí exfiltraci dat nebo eskalují oprávnění.
+Projektová technická dokumentace • Varianta 3
 
-Cílem tohoto projektu je provést hloubkovou analýzu fungování protokolu RDP, popsat jeho kritické zranitelnosti a prakticky demonstrovat vybrané útoky v izolovaném laboratorním prostředí.
+Zdrojový repozitář: LeskaTomas/SIP-WebRTC-gateway
+
+Cílem tohoto projektu je návrh, realizace a experimentální ověření komunikační brány propojující moderní webové prostředí založené na technologii WebRTC (Web Real-Time Communication) s klasickou IP telefonií postavenou na protokolu SIP (Session Initiation Protocol). Konkrétně je práce zaměřena na variantu 3, která zkoumá kombinaci dvou hlavních webových prohlížečů (Google Chrome a Mozilla Firefox) a dvou klíčových zvukových kodeků (Opus a G.711 $\mu$-law / PCMU) za účelem ověření plnohodnotného přenosu hlasu end-to-end mezi webovým klientem a standardním softwarovým VoIP telefonem.Ověření funkčnosti není postaveno pouze na subjektivním poslechu, nýbrž na objektivní analýze síťového provozu (soubory PCAP ve Wiresharku) a telemetrických statistik z rozhraní WebRTC (getStats / CSV exporty). Hlavním sledovaným aspektem je korektní vyjednávání parametrů relace (SDP offer/answer), přiřazení dynamických a statických typů užitečného zatížení (Payload Type), průchod mediálních toků bez nežádoucího transkódování na ústředně a stabilita přenosu z hlediska datového toku, ztrátovosti paketů a rozptylu zpoždění (jitteru).
 
 ## 2. Současný stav
 Zatímco starší implementace RDP (zejména ve Windows XP / Server 2003) byly notoricky zranitelné a umožňovaly neautentizovaná spojení či slabé šifrování, moderní bezpečnostní standardy situaci výrazně posunuly.
